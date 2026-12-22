@@ -15,7 +15,7 @@
 <header class="wrap top"><a class="brand" href="#"><span class="brandmark">ψ</span><span>BRAIN.EXE<small>HUMAN MIND // EXPLORATION SYSTEM</small></span></a><nav class="nav"><a href="#regions">Brain map</a><a href="#learn">Explore</a><a href="#challenge">Challenge</a></nav><div class="status">● SYSTEM ONLINE</div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">A FIELD GUIDE TO YOU</div><h1>Meet the<br><span>machine</span><br>within.</h1><p class="lead">A journey through the most complex thing you own. Rotate a 3D brain, discover what its regions do, and follow the signals that make you human.</p><div class="actions"><a class="btn" href="#regions">EXPLORE THE BRAIN ↗</a><a class="btn secondary" href="#learn">HOW IT WORKS</a></div><div class="hero-meta"><div><b>86B</b>NEURONS (APPROX.)</div><div><b>100T+</b>SYNAPTIC CONNECTIONS</div></div></div>
-<div class="brain-stage"><div class="stage-label">FIG 01 / HUMAN BRAIN <span>— 3D MODEL</span></div><div class="scan">LIVE VIEW</div><canvas id="brain"></canvas><div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div></section>
+<div class="brain-stage"><div class="stage-label">FIG 01 / HUMAN BRAIN <span>— ANATOMICAL 3D SCAN</span></div><div class="scan">LIVE VIEW</div><canvas id="brain"></canvas><div class="hint">REAL ANATOMICAL MODEL · DRAG TO ROTATE · SCROLL TO ZOOM</div></div></section>
 <section class="section" id="regions"><div class="section-head"><div><div class="eyebrow">01 / THE CONTROL CENTRE</div><h2>Inside your brain.</h2></div><p>Choose a region to discover how different areas contribute to the things you do every day.</p></div>
 <div class="regions">
 <button class="region active" data-region="frontal"><span class="num">01 / FRONT</span><h3>Frontal lobe</h3><p>Planning, choices, movement and personality.</p></button>
@@ -33,24 +33,51 @@
 <footer class="wrap"><span>BRAIN.EXE — AN INTERACTIVE LEARNING EXPERIENCE</span><span>STAY CURIOUS. KEEP EXPLORING.</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const canvas=document.querySelector('#brain'),stage=canvas.parentElement;
-const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,7.5);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);
-scene.add(new THREE.AmbientLight(0x9bb9d8,2.0));const key=new THREE.PointLight(0x70e5e0,38);key.position.set(3,4,5);scene.add(key);const rim=new THREE.PointLight(0x927dff,30);rim.position.set(-4,-2,-3);scene.add(rim);
-const brain=new THREE.Group();scene.add(brain);
-const mat=new THREE.MeshStandardMaterial({color:0xc18d9b,roughness:.68,metalness:.08});
-const highlight=new THREE.MeshStandardMaterial({color:0xe1a8b2,roughness:.62,metalness:.05});
-function blob(x,y,z,sx,sy,sz,material=mat){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);brain.add(m);return m}
-blob(-.58,.18,0,.92,1.12,.76);blob(.58,.18,0,.92,1.12,.76);
-blob(0,-.65,-.12,.36,.68,.48,highlight);
-for(let side of [-1,1]){for(let i=0;i<23;i++){let a=i/23*Math.PI*2;let x=side*(.45+Math.sin(a*2)*.13),y=.18+Math.cos(a)*.78,z=Math.sin(a)*.53;const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(x-.12,y-.12,z),new THREE.Vector3(x+.12,y+.12,z+.08),new THREE.Vector3(x+.2,y-.08,z+.03));const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,12,.025,6,false),highlight);brain.add(tube)}}
-const cerebellum=blob(0,-1.03,-.45,.58,.36,.55, new THREE.MeshStandardMaterial({color:0x9e788d,roughness:.7}));
-for(let i=0;i<12;i++){let y=-1.23+i*.035;const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.48,y,-.48),new THREE.Vector3(-.2,y+.08,-.75),new THREE.Vector3(.2,y+.02,-.75),new THREE.Vector3(.48,y,-.48)]);brain.add(new THREE.Mesh(new THREE.TubeGeometry(curve,20,.012,5,false),highlight))}
-const halo=new THREE.Mesh(new THREE.TorusGeometry(2.15,.008,8,120),new THREE.MeshBasicMaterial({color:0x70e5e0,transparent:true,opacity:.25}));halo.rotation.x=1.2;brain.add(halo);
-const stars=new THREE.BufferGeometry(),pts=[];for(let i=0;i<180;i++)pts.push((Math.random()-.5)*8,(Math.random()-.5)*5,(Math.random()-.5)*4-1);stars.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0x70e5e0,size:.018,transparent:true,opacity:.5})));
-let down=false,px=0,py=0,auto=true;canvas.addEventListener('pointerdown',e=>{down=true;auto=false;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointermove',e=>{if(!down)return;brain.rotation.y+=(e.clientX-px)*.009;brain.rotation.x+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY});canvas.addEventListener('wheel',e=>{camera.position.z=THREE.MathUtils.clamp(camera.position.z+e.deltaY*.005,4.8,10)},{passive:true});
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
-function animate(t){requestAnimationFrame(animate);if(auto)brain.rotation.y=Math.sin(t*.00025)*.22;brain.rotation.z=Math.sin(t*.0003)*.025;renderer.render(scene,camera)}animate(0);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+camera.position.set(0,.15,5.1);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+renderer.setClearColor(0x000000,0);
+scene.add(new THREE.HemisphereLight(0xe5efff,0x263044,2.2));
+const key=new THREE.DirectionalLight(0xffe3e8,3.1);key.position.set(3,4,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0x70e5e0,2.2);fill.position.set(-4,1,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xa99aff,3);rim.position.set(0,3,-5);scene.add(rim);
+const brainRoot=new THREE.Group();scene.add(brainRoot);
+const modelPivot=new THREE.Group();brainRoot.add(modelPivot);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.5,80),new THREE.MeshBasicMaterial({color:0x70e5e0,transparent:true,opacity:.055,side:THREE.DoubleSide}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.35;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7,.006,8,120),new THREE.MeshBasicMaterial({color:0x70e5e0,transparent:true,opacity:.28}));ring.rotation.x=Math.PI/2;ring.position.y=-1.3;scene.add(ring);
+const loader=new GLTFLoader();
+const loading=document.createElement('div');
+loading.textContent='LOADING ANATOMICAL MODEL…';
+Object.assign(loading.style,{position:'absolute',zIndex:4,left:'50%',top:'50%',transform:'translate(-50%,-50%)',font:"10px 'DM Mono',monospace",letterSpacing:'1.5px',color:'#70e5e0',whiteSpace:'nowrap'});
+stage.appendChild(loading);
+let brainModel=null;
+loader.load('https://cdn.mint.gg/owned-artifacts/3d9baedfa0048146c5822d10afe9e1b92935e15fc7d230970c889ad32eab848c',
+gltf=>{
+ brainModel=gltf.scene;
+ brainModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;o.material.needsUpdate=true;}}});
+ const bounds=new THREE.Box3().setFromObject(brainModel),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+ brainModel.position.sub(center);
+ const maxDim=Math.max(size.x,size.y,size.z);brainModel.scale.setScalar(3.05/maxDim);
+ modelPivot.add(brainModel);
+ loading.remove();
+},undefined,error=>{loading.textContent='MODEL FAILED TO LOAD — CHECK CONNECTION';console.error(error)});
+let down=false,px=0,py=0,auto=true,zoom=5.1;
+canvas.addEventListener('pointerdown',e=>{down=true;auto=false;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
+canvas.addEventListener('pointerup',()=>{down=false;canvas.style.cursor='grab'});
+canvas.addEventListener('pointercancel',()=>{down=false;canvas.style.cursor='grab'});
+canvas.addEventListener('pointermove',e=>{if(!down)return;modelPivot.rotation.y+=(e.clientX-px)*.008;modelPivot.rotation.x+=(e.clientY-py)*.008;px=e.clientX;py=e.clientY});
+canvas.addEventListener('wheel',e=>{zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.004,3.4,8);camera.position.z=zoom},{passive:true});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+function animate(t){requestAnimationFrame(animate);if(auto)modelPivot.rotation.y=Math.sin(t*.0002)*.25;ring.rotation.z=t*.00008;renderer.render(scene,camera)}animate(0);
 const data={frontal:['Frontal lobe','The frontal lobe helps you plan, control voluntary movement, weigh choices and regulate aspects of behaviour. The prefrontal cortex is especially important for planning and decision-making.'],parietal:['Parietal lobe','The parietal lobe combines information from your senses, including touch, and helps your brain understand where your body is in space.'],temporal:['Temporal lobe','The temporal lobes help process sound and language. Structures in this region, including the hippocampus, play important roles in forming memories.'],occipital:['Occipital lobe','The occipital lobe at the back of the brain is a major centre for processing visual information, helping you interpret shapes, colour and movement.']};
 document.querySelectorAll('.region').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.region').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#detail-title').textContent=data[b.dataset.region][0];document.querySelector('#detail-copy').textContent=data[b.dataset.region][1]}));
 document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#feedback').textContent=b.dataset.answer==='b'?'Correct — neurons communicate information throughout the nervous system.':'Not quite. Neurons are the specialised cells that communicate information. Try again!'}));
