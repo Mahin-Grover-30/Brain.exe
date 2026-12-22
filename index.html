@@ -7,10 +7,10 @@
 <title>Brain.exe — A field guide to the mind</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#e9e5dc;--ink:#22231f;--muted:#686960;--rule:#c9c4b9;--rust:#9c513d;--dark:#171a1a;--soft:#dcd6ca}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif}a{color:inherit;text-decoration:none}.shell{max-width:1220px;margin:auto;padding:0 42px}.masthead{height:78px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}.wordmark{font-family:Copperplate,'Copperplate Gothic Light','Cinzel',serif;font-size:17px;letter-spacing:2px}.wordmark small{font:10px 'Source Sans 3';letter-spacing:2px;color:var(--muted);display:block;margin-top:4px}.nav{display:flex;gap:30px;font-size:13px;color:#55564f}.nav a:hover{color:var(--rust)}.edition{font-size:11px;color:var(--muted);letter-spacing:1px}.hero{padding:76px 0 62px;display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--rust);font-weight:700}.hero h1{font-family:Copperplate,'Copperplate Gothic Light','Cinzel',serif;font-size:clamp(43px,5.8vw,76px);line-height:1.04;font-weight:500;letter-spacing:-1.8px;margin:22px 0}.hero h1 em{font-style:normal;color:var(--rust)}.intro{max-width:390px;color:#55564f;font-size:17px;line-height:1.7}.hero-link{display:inline-block;margin-top:25px;padding:12px 0;border-bottom:1px solid var(--rust);color:var(--rust);font-size:13px;font-weight:700;letter-spacing:.5px}.hero-index{display:flex;gap:34px;margin-top:44px;padding-top:18px;border-top:1px solid var(--rule)}.hero-index strong{display:block;font:25px 'Cinzel',serif;font-weight:500}.hero-index span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}.viewer{position:relative;height:540px;background:#151b1d;border-radius:2px;overflow:hidden}.viewer:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 35%,#080b0d66 100%)}#brain{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;position:relative;z-index:1}.viewer-caption{position:absolute;z-index:3;left:22px;bottom:19px;color:#d8d4ca;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.viewer-top{position:absolute;z-index:3;top:19px;left:22px;color:#c6c2b8;font-size:10px;letter-spacing:2px}.viewer-top span{color:#d18b70}.viewer-error{position:absolute;z-index:4;inset:auto 18px 52px;padding:10px;background:#291f1c;color:#f4d6c9;font-size:12px;display:none}.section{padding:70px 0;border-top:1px solid var(--rule)}.section-heading{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:30px}.section h2{font:500 clamp(30px,4vw,46px) 'Cinzel',serif;margin:10px 0 0;letter-spacing:-1px}.section-heading p{max-width:410px;color:var(--muted);line-height:1.7;margin:0 0 4px;font-size:15px}.anatomy{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.part{padding:22px 18px 24px 0;border-right:1px solid var(--rule);margin-right:18px;cursor:pointer;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left;color:var(--ink)}.part:last-child{border-right:0;margin-right:0}.part .n{font:11px 'Cinzel',serif;color:var(--rust)}.part h3{font:500 17px 'Cinzel',serif;margin:14px 0 8px}.part p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}.part.active h3,.part:hover h3{color:var(--rust)}.explain{margin-top:24px;display:grid;grid-template-columns:190px 1fr;gap:25px;padding:20px 0;border-bottom:1px solid var(--rule)}.explain h3{font:500 20px 'Cinzel',serif;margin:0}.explain p{margin:0;max-width:700px;color:#55564f;font-size:15px;line-height:1.75}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.subject{padding:25px 25px 26px 0;margin-right:25px;border-right:1px solid var(--rule)}.subject:last-child{border:0;margin:0}.subject .number{font:12px 'Cinzel';color:var(--rust)}.subject h3{font:500 21px 'Cinzel',serif;margin:17px 0 9px}.subject p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.quiz{background:#ded8cc;padding:30px;max-width:760px}.quiz h3{font:500 22px 'Cinzel',serif;margin:0 0 18px}.answers{display:flex;gap:10px;flex-wrap:wrap}.answers button{padding:10px 16px;background:transparent;border:1px solid #aaa397;color:var(--ink);cursor:pointer;font:13px 'Source Sans 3'}.answers button:hover{background:var(--ink);color:var(--paper)}#feedback{min-height:22px;margin-top:16px;color:var(--rust);font-size:14px}.footer{padding:26px 0 34px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:1px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif}a{color:inherit;text-decoration:none}.shell{max-width:1220px;margin:auto;padding:0 42px}.masthead{height:78px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}.wordmark{font-family:Copperplate,'Copperplate Gothic Light',Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;font-size:17px;letter-spacing:2px}.wordmark small{font:10px 'Source Sans 3';letter-spacing:2px;color:var(--muted);display:block;margin-top:4px}.nav{display:flex;gap:30px;font-size:13px;color:#55564f}.nav a:hover{color:var(--rust)}.edition{font-size:11px;color:var(--muted);letter-spacing:1px}.hero{padding:76px 0 62px;display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--rust);font-weight:700}.hero h1{font-family:Copperplate,'Copperplate Gothic Light',Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;font-size:clamp(43px,5.8vw,76px);line-height:1.04;font-weight:500;letter-spacing:-1.8px;margin:22px 0}.hero h1 em{font-style:normal;color:var(--rust)}.intro{max-width:390px;color:#55564f;font-size:17px;line-height:1.7}.hero-link{display:inline-block;margin-top:25px;padding:12px 0;border-bottom:1px solid var(--rust);color:var(--rust);font-size:13px;font-weight:700;letter-spacing:.5px}.hero-index{display:flex;gap:34px;margin-top:44px;padding-top:18px;border-top:1px solid var(--rule)}.hero-index strong{display:block;font:25px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;font-weight:500}.hero-index span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}.viewer{position:relative;height:540px;background:#151b1d;border-radius:2px;overflow:hidden}.viewer:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 35%,#080b0d66 100%)}#brain{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;position:relative;z-index:1}.viewer-caption{position:absolute;z-index:3;left:22px;bottom:19px;color:#d8d4ca;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.viewer-top{position:absolute;z-index:3;top:19px;left:22px;color:#c6c2b8;font-size:10px;letter-spacing:2px}.viewer-top span{color:#d18b70}.viewer-error{position:absolute;z-index:4;inset:auto 18px 52px;padding:10px;background:#291f1c;color:#f4d6c9;font-size:12px;display:none}.section{padding:70px 0;border-top:1px solid var(--rule)}.section-heading{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:30px}.section h2{font:500 clamp(30px,4vw,46px) Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;margin:10px 0 0;letter-spacing:-1px}.section-heading p{max-width:410px;color:var(--muted);line-height:1.7;margin:0 0 4px;font-size:15px}.anatomy{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.part{padding:22px 18px 24px 0;border-right:1px solid var(--rule);margin-right:18px;cursor:pointer;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left;color:var(--ink)}.part:last-child{border-right:0;margin-right:0}.part .n{font:11px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;color:var(--rust)}.part h3{font:500 17px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;margin:14px 0 8px}.part p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}.part.active h3,.part:hover h3{color:var(--rust)}.explain{margin-top:24px;display:grid;grid-template-columns:190px 1fr;gap:25px;padding:20px 0;border-bottom:1px solid var(--rule)}.explain h3{font:500 20px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;margin:0}.explain p{margin:0;max-width:700px;color:#55564f;font-size:15px;line-height:1.75}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.subject{padding:25px 25px 26px 0;margin-right:25px;border-right:1px solid var(--rule)}.subject:last-child{border:0;margin:0}.subject .number{font:12px 'Cinzel';color:var(--rust)}.subject h3{font:500 21px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;margin:17px 0 9px}.subject p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.quiz{background:#ded8cc;padding:30px;max-width:760px}.quiz h3{font:500 22px Copperplate,'Copperplate Gothic Light','Copperplate Gothic',serif;margin:0 0 18px}.answers{display:flex;gap:10px;flex-wrap:wrap}.answers button{padding:10px 16px;background:transparent;border:1px solid #aaa397;color:var(--ink);cursor:pointer;font:13px 'Source Sans 3'}.answers button:hover{background:var(--ink);color:var(--paper)}#feedback{min-height:22px;margin-top:16px;color:var(--rust);font-size:14px}.footer{padding:26px 0 34px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:1px}
 @media(max-width:850px){.shell{padding:0 24px}.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.viewer{height:440px}.nav{gap:16px}.anatomy{grid-template-columns:repeat(2,1fr)}.part:nth-child(2){border-right:0}.part:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:560px){.shell{padding:0 18px}.masthead{height:68px}.edition,.nav{display:none}.hero{padding:48px 0}.hero h1{font-size:46px}.viewer{height:350px}.section{padding:48px 0}.section-heading{grid-template-columns:1fr;gap:12px}.anatomy{grid-template-columns:1fr 1fr}.part{padding:18px 12px 18px 0}.part:nth-child(odd){border-right:1px solid var(--rule)}.part:nth-child(even){border-right:0}.part:nth-child(n+3){border-top:1px solid var(--rule)}.explain{grid-template-columns:1fr;gap:8px}.subjects{grid-template-columns:1fr}.subject{border-right:0;border-bottom:1px solid var(--rule);margin:0;padding:22px 0}.subject:last-child{border-bottom:0}.footer{display:block;line-height:2}}
 </style>
@@ -19,7 +19,7 @@
 <header class="shell masthead"><a class="wordmark" href="#">BRAIN.EXE<small>A FIELD GUIDE TO THE HUMAN MIND</small></a><nav class="nav"><a href="#anatomy">Anatomy</a><a href="#ideas">The mind</a><a href="#quiz">Knowledge check</a></nav><div class="edition">AN INTERACTIVE STUDY · NO. 001</div></header>
 <main class="shell">
 <section class="hero"><div><div class="kicker">Biology · Neuroscience · You</div><h1>The world<br>inside <em>your</em><br>head.</h1><p class="intro">A closer look at the organ behind every thought, memory and movement. Explore its structure, then discover how its different parts work together.</p><a class="hero-link" href="#anatomy">BEGIN EXPLORING&nbsp; ↓</a><div class="hero-index"><div><strong>~86B</strong><span>NEURONS</span></div><div><strong>1.4 kg</strong><span>AVERAGE MASS</span></div></div></div>
-<div class="viewer"><div class="viewer-top">PLATE 01 <span> / HUMAN BRAIN</span></div><canvas id="brain" aria-label="Interactive three-dimensional human brain model"></canvas><div class="viewer-caption">Drag to turn · Scroll to move closer</div><div class="viewer-error" id="model-error">The 3D model could not load. Check your connection and refresh.</div></div></section>
+<div class="viewer"><div class="viewer-top">PLATE 01 <span> / HUMAN BRAIN</span></div><canvas id="brain" aria-label="Interactive three-dimensional human brain model"></canvas><div class="viewer-caption">Drag to turn · Scroll to move closer</div><div class="viewer-error" id="model-error">The interactive 3D illustration could not start. Try refreshing the page.</div></div></section>
 <section class="section" id="anatomy"><div class="section-heading"><div><div class="kicker">01 — Anatomy</div><h2>A map of the mind.</h2></div><p>The brain is not made of isolated switches. These regions have specialised roles, but they constantly communicate with one another.</p></div>
 <div class="anatomy">
 <button class="part active" data-region="frontal"><span class="n">01</span><h3>Frontal lobe</h3><p>Planning, choices and voluntary movement.</p></button>
@@ -36,33 +36,71 @@
 </main><footer class="shell footer"><span>BRAIN.EXE · AN INTERACTIVE FIELD GUIDE</span><span>MADE FOR THE CURIOUS.</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-const canvas=document.querySelector('#brain'),stage=canvas.parentElement,errorBox=document.querySelector('#model-error');
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.12,4.6);
+const canvas=document.querySelector('#brain'),stage=canvas.parentElement;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);
+camera.position.set(0,.1,4.5);
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-scene.add(new THREE.HemisphereLight(0xf4e8dc,0x302a2a,2.1));
-const key=new THREE.DirectionalLight(0xffe5d4,3.3);key.position.set(3,4,5);scene.add(key);
-const fill=new THREE.DirectionalLight(0x8fa8ad,2.2);fill.position.set(-4,1,3);scene.add(fill);
-const rim=new THREE.DirectionalLight(0xb68b9a,2.5);rim.position.set(0,3,-5);scene.add(rim);
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+scene.add(new THREE.HemisphereLight(0xf3e6dc,0x29242a,2.2));
+const key=new THREE.DirectionalLight(0xffe0d1,3.5);key.position.set(3,4,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0x9ebfc0,2.4);fill.position.set(-4,1,3);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xc18b9a,2.8);rim.position.set(0,3,-5);scene.add(rim);
 const pivot=new THREE.Group();scene.add(pivot);
-const loader=new GLTFLoader();let modelReady=false;
-loader.load('https://cdn.3dassets.dev/assets/38955/v1/model.glb',gltf=>{
- const model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;o.material.needsUpdate=true;}}});
- const bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
- model.position.sub(center);const largest=Math.max(size.x,size.y,size.z);model.scale.setScalar(2.7/largest);pivot.add(model);
- modelReady=true;
-},undefined,err=>{console.error('Brain model failed:',err);errorBox.style.display='block'});
-let dragging=false,lastX=0,lastY=0,autoRotate=true,zoom=4.6;
+const brainMat=new THREE.MeshStandardMaterial({color:0xb97978,roughness:.82,metalness:0});
+const ridgeMat=new THREE.MeshStandardMaterial({color:0xd39a91,roughness:.88});
+function foldedHemisphere(side){
+ const geometry=new THREE.SphereGeometry(1,128,96),p=geometry.attributes.position;
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  const u=Math.atan2(z,x),v=Math.acos(THREE.MathUtils.clamp(y,-1,1));
+  const wave=Math.sin(u*17+Math.sin(v*8)*1.7)*Math.sin(v*13+u*2);
+  const wave2=Math.sin(u*27-v*9)*Math.sin(v*19);
+  const r=1+.032*wave+.012*wave2;
+  p.setXYZ(i,x*r,y*r,z*r);
+ }
+ geometry.computeVertexNormals();
+ const mesh=new THREE.Mesh(geometry,brainMat);
+ mesh.scale.set(.88,1.12,.72);mesh.position.set(side*.48,.12,0);mesh.scale.x*=.94;
+ // Cut the inner edge slightly flat to create the longitudinal fissure.
+ mesh.position.x=side*.48;
+ pivot.add(mesh);
+}
+foldedHemisphere(-1);foldedHemisphere(1);
+// A subtle central fissure and the lower brain structures make the silhouette read as an anatomical brain.
+const stem=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.72,8,20),new THREE.MeshStandardMaterial({color:0x9b686d,roughness:.9}));
+stem.position.set(0,-.83,-.08);stem.rotation.z=-.12;pivot.add(stem);
+const cerebGeo=new THREE.SphereGeometry(1,64,48),cerebMat=new THREE.MeshStandardMaterial({color:0x986a70,roughness:.9});
+const cereb=new THREE.Mesh(cerebGeo,cerebMat);cereb.scale.set(.53,.34,.48);cereb.position.set(0,-.91,-.43);pivot.add(cereb);
+for(let i=0;i<13;i++){
+ const y=-1.13+i*.035;
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.48,y,-.5),new THREE.Vector3(-.28,y+.055,-.76),new THREE.Vector3(.28,y+.055,-.76),new THREE.Vector3(.48,y,-.5)]);
+ pivot.add(new THREE.Mesh(new THREE.TubeGeometry(curve,24,.012,5,false),ridgeMat));
+}
+// Fine, curved surface folds add definition without turning the brain into a wireframe.
+for(let side of [-1,1]){
+ for(let i=0;i<13;i++){
+  const t=i/12, y=-.72+t*1.48;
+  const points=[];
+  for(let j=0;j<=28;j++){
+   const q=j/28, x=side*(.18+q*.7);
+   const z=.69*Math.sqrt(Math.max(.05,1-Math.pow((x-side*.48)/.91,2)-Math.pow((y-.12)/1.2,2)));
+   points.push(new THREE.Vector3(x,y+Math.sin(q*Math.PI*3+i*.7)*.045,z+.015));
+  }
+  const curve=new THREE.CatmullRomCurve3(points);
+  pivot.add(new THREE.Mesh(new THREE.TubeGeometry(curve,36,.009,5,false),ridgeMat));
+ }
+}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.65,.006,8,120),new THREE.MeshBasicMaterial({color:0xc18b75,transparent:true,opacity:.5}));
+ring.rotation.x=Math.PI/2;ring.position.y=-1.28;scene.add(ring);
+let dragging=false,lastX=0,lastY=0,zoom=4.5,autoRotate=true;
 canvas.addEventListener('pointerdown',e=>{dragging=true;autoRotate=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
 canvas.addEventListener('pointerup',()=>{dragging=false;canvas.style.cursor='grab'});
-canvas.addEventListener('pointercancel',()=>{dragging=false;canvas.style.cursor='grab'});
+canvas.addEventListener('pointercancel',()=>dragging=false);
 canvas.addEventListener('pointermove',e=>{if(!dragging)return;pivot.rotation.y+=(e.clientX-lastX)*.008;pivot.rotation.x+=(e.clientY-lastY)*.008;lastX=e.clientX;lastY=e.clientY});
 canvas.addEventListener('wheel',e=>{zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.003,3.1,7);camera.position.z=zoom},{passive:true});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
-function animate(t){requestAnimationFrame(animate);if(autoRotate)pivot.rotation.y=Math.sin(t*.00018)*.28;renderer.render(scene,camera)}animate(0);
+function animate(t){requestAnimationFrame(animate);if(autoRotate)pivot.rotation.y=Math.sin(t*.00018)*.24;ring.rotation.z=t*.00006;renderer.render(scene,camera)}animate(0);
 const info={frontal:['Frontal lobe','The frontal lobe helps you plan, make decisions and control voluntary movement. Its prefrontal cortex is especially involved in weighing choices and organising behaviour.'],parietal:['Parietal lobe','The parietal lobe combines sensory information, including touch, and helps you understand where your body is in space.'],temporal:['Temporal lobe','The temporal lobes help process sound and language. Structures such as the hippocampus, which sits deeper inside the brain, are important for forming memories.'],occipital:['Occipital lobe','The occipital lobe, at the back of the brain, plays a central role in processing visual information such as shape, colour and movement.']};
 document.querySelectorAll('.part').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.part').forEach(x=>x.classList.remove('active'));button.classList.add('active');document.querySelector('#detail-title').textContent=info[button.dataset.region][0];document.querySelector('#detail-copy').textContent=info[button.dataset.region][1]}));
 document.querySelectorAll('[data-answer]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#feedback').textContent=button.dataset.answer==='b'?'Correct. Neurons are specialised cells that communicate information throughout the nervous system.':'Not quite. The answer is neurons — try another look at the neuron section.'}));
